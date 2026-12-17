@@ -72,7 +72,7 @@ if st.button("Run") and question:
         state = run_agent(question, gw, reviewer=default_reviewer_client())
 
     st.subheader("Answer")
-    st.write(state.get("answer"))
+    st.markdown((state.get("answer") or "").replace("\\(", "$").replace("\\)", "$"))
 
     if state.get("observations"):
         with st.expander("Tool results"):

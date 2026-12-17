@@ -1,0 +1,45 @@
+{
+  "vk-demo-researcher": {
+    "name": "researcher-agent",
+    "token_budget": 50000,
+    "allowed_tools": [
+      "get_weather",
+      "wiki_summary",
+      "calculator"
+    ],
+    "allowed_models": [
+      "gemini",
+      "groq"
+    ]
+  },
+  "vk-demo-limited": {
+    "name": "calculator-only-agent",
+    "token_budget": 50000,
+    "allowed_tools": [
+      "calculator"
+    ],
+    "allowed_models": [
+      "groq"
+    ]
+  },
+  "vk-tiny": {
+    "name": "tiny-budget-agent",
+    "token_budget": 10,
+    "allowed_tools": [
+      "calculator"
+    ],
+    "allowed_models": [
+      "gemini",
+      "groq"
+    ]
+  },
+  "vk-demo-reviewer": {
+    "name": "reviewer-agent",
+    "token_budget": 50000,
+    "allowed_tools": [],
+    "allowed_models": [
+      "gemini",
+      "groq"
+    ]
+  }
+}

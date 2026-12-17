@@ -1,0 +1,25 @@
+services:
+  gateway:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    volumes: ["./traces:/app/traces"]
+  reviewer:                  # second agent (A2A-style), talks to the LLM only through the gateway
+    build: .
+    ports: ["8001:8001"]
+    env_file: .env
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      PORT: "8001"
+    depends_on: [gateway]
+    command: ["sh", "-c", "uvicorn agents.reviewer_service:app --host 0.0.0.0 --port 8001"]
+  agent:                     # run one-off:  docker compose run --rm agent "your question"
+    build: .
+    profiles: ["agent"]
+    env_file: .env
+    environment:
+      GATEWAY_URL: http://gateway:8000
+      A2A_REVIEWER_URL: http://reviewer:8001
+    volumes: ["./traces:/app/traces"]
+    depends_on: [gateway, reviewer]
+    entrypoint: ["python", "-m", "agents.run"]
